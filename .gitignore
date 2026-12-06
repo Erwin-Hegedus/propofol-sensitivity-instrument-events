@@ -1,0 +1,8 @@
+# outputs of run_paper, make_numbers and make_figures
+results/
+figures/
+
+# local backups and system files
+_previous/
+.DS_Store
+*.asv
