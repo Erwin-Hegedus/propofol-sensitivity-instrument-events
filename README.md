@@ -22,7 +22,7 @@ Fig. 1 and 2 need patient 41; Fig. 3 and `make_numbers` use all saved patients.
 | `Estimator.m` | EKF, information-subspace projection, disturbance models without and with events |
 | `NMPC.m` | cost, soft constraints, fmincon SQP |
 | `simulate_case.m` | one closed-loop case with a prescribed true C50P path, NMPC solved by the trigger rule |
-| `run_paper.m` | the cases of Sec. 4.3: 3 scenarios x 2 profiles x 3 estimators x 4 amplitudes, and the checks |
+| `run_paper.m` | the cases of Sec. 3.3: 3 scenarios x 2 profiles x 3 estimators x 4 amplitudes, and the checks |
 | `make_numbers.m`, `make_figures.m` | the numbers and figures from the saved traces |
 | `pick_case.m`, `c50_error.m` | one case from a patient file; the estimation error in percent |
 
@@ -33,3 +33,10 @@ reproducible.
 Not reproduced here, since they need VitalDB data: the population PD values and the
 cohort draws (provided as `config.m` constants and `cohort.mat`), and the BIS change
 after skin incision in 798 records (Sec. 2.2).
+
+## License
+
+The code is under the MIT License (`LICENSE`). The age, weight, height and sex in
+`cohort.mat` come from the VitalDB open dataset (Lee et al., Sci Data 9:279, 2022,
+doi:10.1038/s41597-022-01411-5) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/);
+the PD and haemodynamic parameters next to them are synthetic draws.

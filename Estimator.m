@@ -23,7 +23,7 @@ classdef Estimator < handle
             o.z = [0; 0; 0; y0(2); y0(3); c.gPMAP; 0; zeros(9,1)];  % MAP0, HR0 measured awake
             o.P = diag([c.priorVar 0 0 0 0 0 c.priorDist zeros(1,6)]);
             o.Q = diag([0 0 0 0 0 0 0 c.qOut*[1 1 1] zeros(1,6)]);
-            if known && c.priorVar(1) > 0        % eq. (6): the walk moves to log r
+            if known && c.priorVar(1) > 0        % eq. (11): the walk moves to log r
                 o.Q(1,1) = c.qC50P; o.Q(8,8) = 0;
             end
             o.ix = find(diag(o.P)' > 0);
@@ -81,7 +81,7 @@ classdef Estimator < handle
         end
 
         function [dz,P] = project(o,dz,P,Pm,H,R)
-            % Keep the step in the directions the last infoWindow seconds support.
+            % Keep the step in the directions supported by the information, forgotten with time constant infoWindow.
             ix = o.ix;
             w = exp(-o.c.Ts/o.c.infoWindow);
             o.F = w*o.F + H(:,ix)'*(R\H(:,ix));

@@ -1,5 +1,5 @@
 classdef NMPC < handle
-%NMPC Offset-free nonlinear MPC: cost (3), soft floors on BIS, MAP, HR and a
+%NMPC Offset-free nonlinear MPC: cost (5), soft floors on BIS, MAP, HR and a
 %   remifentanil limit, input blocks, fmincon SQP with warm start.
 
     properties

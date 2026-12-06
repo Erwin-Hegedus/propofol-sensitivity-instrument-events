@@ -3,7 +3,7 @@ function run_paper(pids)
 %   in results/pid_NNN.mat (CASES and their traces L). A patient already saved
 %   is skipped. Each case holds BIS 50 for 57 min under the stimulation of
 %   STIMULATION, scaled to the amplitude, with the BIS and MAP entries of the
-%   jump covariance scaled with it (Sec. 4.3).
+%   jump covariance scaled with it (Sec. 3.3).
 %   Main grid, personalized controller: scenario (constant C50P, x1.8 at
 %   15 min, haemorrhage) x profile (realistic, varied) x estimator (dBIS walk,
 %   log r walk, events) x amplitude (20, 10, 5, 1.13 BIS).
@@ -66,7 +66,7 @@ d = s*d;
 if strcmp(k.check,'no stimulation'), d(:) = 0; end
 switch k.estimator
     case 'dBIS walk',  ev = [];
-    case 'log r walk', ev = struct('t',inf,'type','on');   % model (7), no event ever fires
+    case 'log r walk', ev = struct('t',inf,'type','on');   % model (11), no event ever fires
     case 'events',     ev = evs;
 end
 solveAt = []; if strcmp(k.check,'extra solves'), solveAt = [evs.t]; end

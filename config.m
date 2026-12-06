@@ -23,7 +23,7 @@ c.CeRmax = 8; c.CeRslack = 2;                        % ng/mL
 c.uMin = [0 0 0]; c.uMax = [1000 420 0.20]; c.duMax = [25 40 0.05];
 c.propCap = 0.30; c.remiCap = 2.0;                   % mg/kg/min, ug/kg/min
 
-% NMPC cost, eq. (3)
+% NMPC cost, eq. (5)
 c.w.BIS = 1.0; c.w.MAP = 0.08;
 c.w.u  = ([0.03 0.05 1.00]/10).^2;
 c.w.du = ([0.25 0.25 0.25]/10).^2;
