@@ -64,7 +64,7 @@ ie = is(min(abs(ts(is)/60 - evw),[],2) < 1/60);
 plot(a2,ts(ie)/60,zeros(size(ie)),'v','Color',col(2,:),'MarkerFaceColor',col(2,:),'MarkerSize',4);
 ylabel(a2,'h_{act}, s'); xlabel(a2,'time, min'); ylim(a2,[-1.5 17]);
 set([a1 a2],'XLim',tw);
-lg = legend(a1,[h hs],{'d_{BIS} walk','events','true stimulus'}, ...
+lg = legend(a1,[h hs],{'without events','with events','true stimulus'}, ...
     'Orientation','horizontal','Box','off','FontSize',fs,'NumColumns',3);
 lg.Layout.Tile = 'north';
 exportgraphics(f,fullfile(out,'fig_events.pdf'),'ContentType','vector'); close(f);
