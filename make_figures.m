@@ -1,7 +1,7 @@
 function make_figures
-%MAKE_FIGURES The three figures of the paper from the traces of RUN_PAPER,
-%   one IFAC column wide (8.4 cm), vector PDF in figures/. Fig. 1 and 2 need
-%   results/pid_041.mat, Fig. 3 all patients.
+%MAKE_FIGURES The simulation figures of the paper from the traces of RUN_PAPER,
+%   one IFAC column wide (8.4 cm), vector PDF in figures/. The representative
+%   patient figures need results/pid_041.mat, the amplitude figure all patients.
 here = fileparts(mfilename('fullpath'));
 out = fullfile(here,'figures'); if ~isfolder(out), mkdir(out); end
 col = [0.16 0.47 0.84; 0.92 0.41 0.20]; sty = {'--','-'}; fs = 7; c = config();
@@ -9,7 +9,7 @@ tau = c.riseTime/log((c.E0-c.BISref)/(c.BISband-c.BISref));   % induction refere
 R = load(fullfile(here,'results','pid_041.mat'));
 P = @(s,e) pick_case(R,s,'realistic',e,20);
 
-% Fig. 1: patient 41, without vs with events, C50P x1.8 at 15 min (a) and
+% Representative patient (41), dBIS walk vs events, C50P x1.8 at 15 min (a) and
 % haemorrhage, C50P 1.3-fold down from 26 to 56 min (b)
 f = figure('Units','centimeters','Position',[2 2 8.4 8],'Color','w','Visible','off');
 tl = tiledlayout(f,3,2,'TileSpacing','tight','Padding','compact');
@@ -40,12 +40,12 @@ for i = 1:3                                       % same y scale left and right
     y = [ylim(ax(i,1)) ylim(ax(i,2))]; set(ax(i,:),'YLim',[min(y) max(y)]);
     ax(i,2).YTickLabel = [];
 end
-lg = legend(ax(1,1),[h ht hr hs],{'without events','with events','reference','true C_{50P}','true stimulus'}, ...
+lg = legend(ax(1,1),[h ht hr hs],{'d_{BIS} walk','events','reference','true C_{50P}','true stimulus'}, ...
     'Orientation','horizontal','Box','off','FontSize',fs,'NumColumns',3);
 lg.Layout.Tile = 'north';
 exportgraphics(f,fullfile(out,'fig_e3.pdf'),'ContentType','vector'); close(f);
 
-% Fig. 2: event handling around the first short stimulation, patient 41,
+% Event handling around the first short stimulation, patient 41,
 % constant C50P
 V = {P('constant','dBIS walk'), P('constant','events')}; ts = V{1}.t; t = ts/60;
 [d,ev] = stimulation(ts,'realistic',41); tw = [9 13.5];
@@ -64,12 +64,12 @@ ie = is(min(abs(ts(is)/60 - evw),[],2) < 1/60);
 plot(a2,ts(ie)/60,zeros(size(ie)),'v','Color',col(2,:),'MarkerFaceColor',col(2,:),'MarkerSize',4);
 ylabel(a2,'h_{act}, s'); xlabel(a2,'time, min'); ylim(a2,[-1.5 17]);
 set([a1 a2],'XLim',tw);
-lg = legend(a1,[h hs],{'without events','with events','true stimulus'}, ...
+lg = legend(a1,[h hs],{'d_{BIS} walk','events','true stimulus'}, ...
     'Orientation','horizontal','Box','off','FontSize',fs,'NumColumns',3);
 lg.Layout.Tile = 'north';
 exportgraphics(f,fullfile(out,'fig_events.pdf'),'ContentType','vector'); close(f);
 
-% Fig. 3: C50P estimation error against the amplitude, realistic profile,
+% C50P estimation error against the amplitude, realistic profile,
 % median and IQR over patients
 fl = dir(fullfile(here,'results','pid_*.mat'));
 amp = [1.13 5 10 20]; scen = {'constant','step','haemorrhage'}; est = {'dBIS walk','log r walk','events'};
@@ -82,7 +82,7 @@ for i = 1:numel(fl)
 end
 Q = prctile(e,[25 50 75],1);
 ttl = {{'(a) constant','sensitivity'},{'(b) change between','stimulations'},{'(c) haemorrhage',''}};
-cm = [0.45 0.45 0.45; 0.92 0.41 0.20; 0.16 0.47 0.84]; mk = {'s','^','o'};
+cm = [0.16 0.47 0.84; 0.45 0.45 0.45; 0.92 0.41 0.20]; mk = {'s','^','o'};
 f = figure('Units','centimeters','Position',[2 2 8.4 4.4],'Color','w','Visible','off');
 tl = tiledlayout(f,1,3,'TileSpacing','compact','Padding','compact'); hb = gobjects(1,3);
 for j = 1:3
